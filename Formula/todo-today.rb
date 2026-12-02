@@ -1,8 +1,8 @@
 class TodoToday < Formula
   desc "Daily task manager in Bash with SQLite"
   homepage "https://github.com/tehcmanmax/todo-today"
-  url "https://github.com/tehcmanmax/todo-today/archive/refs/tags/v1.0.2.tar.gz"
-  sha256 "4414465c3fbfb44fff247324f96d9a35ea01ef1e5f2791a343a118fb3d546e1f"
+  url "https://github.com/tehcmanmax/todo-today/archive/refs/tags/v1.0.3.tar.gz"
+  sha256 "660a94aff1f02087573b85fbb68999070ed1fde0ea412887779de14967d93dc1"
   license "MIT"
   head "https://github.com/tehcmanmax/todo-today.git", branch: "main"
 
