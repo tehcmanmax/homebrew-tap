@@ -11,10 +11,10 @@ class TodoToday < Formula
 
   def install
     libexec.install "todo-today.sh" => "todo-today"
-    # Homebrew's sqlite is not on PATH by default, so the wrapper adds it.
+    # Homebrew's sqlite is not on PATH by default, so the wrapper adds it
     (bin/"todo-today").write_env_script libexec/"todo-today",
                                         PATH: "#{Formula["sqlite"].opt_bin}:$PATH"
-    # tdd is a shortcut for todo-today.
+    # tdd is a shortcut for todo-today
     bin.install_symlink "todo-today" => "tdd"
     zsh_completion.install "completions/_todo-today"
   end
