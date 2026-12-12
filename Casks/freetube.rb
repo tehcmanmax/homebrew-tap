@@ -5,8 +5,7 @@ cask "freetube" do
   sha256 arm:   "cc05eed309ea50005f69e8c082cabe75b94732f434477b77362e20393df0692b",
          intel: "2950663415b697bceef2e0feff2f92e8502b234cddd00ca2baea789de99e2670"
 
-  url "https://github.com/FreeTubeApp/FreeTube/releases/download/v#{version}-beta/freetube-#{version}-beta-mac-#{arch}.dmg",
-      verified: "github.com/FreeTubeApp/FreeTube/"
+  url "https://github.com/FreeTubeApp/FreeTube/releases/download/v#{version}-beta/freetube-#{version}-beta-mac-#{arch}.dmg"
   name "FreeTube"
   desc "YouTube player focusing on privacy"
   homepage "https://freetubeapp.io/"
