@@ -1,8 +1,8 @@
 class ItermSidekick < Formula
   desc "Always-visible right split pane for iTerm2 showing context-aware commands and cheatsheets"
   homepage "https://github.com/tehcmanmax/iterm-sidekick"
-  url "https://github.com/tehcmanmax/iterm-sidekick/archive/refs/tags/v0.1.2.tar.gz"
-  sha256 "f55c8928dd58f6bfdd224658585fd3263b29075e54ff1d71d711842ba0362c09"
+  url "https://github.com/tehcmanmax/iterm-sidekick/archive/refs/tags/v0.1.3.tar.gz"
+  sha256 "0b188334d7407f698cb0605b612fa3f66f764f0c394d71a0c4f2558d7f16e45b"
   license "MIT"
 
   depends_on :macos
@@ -25,12 +25,12 @@ class ItermSidekick < Formula
         iterm-sidekick install
 
       Every iTerm2 window and tab opens with the right pane visible by default.
-      Press Cmd+Opt+H to close or reopen it.
+      Press Ctrl+Opt+H to close or reopen it.
     MSG
   end
 
   test do
-    assert_match "0.1.2", shell_output("#{bin}/iterm-sidekick --version")
+    assert_match "0.1.3", shell_output("#{bin}/iterm-sidekick --version")
     output = shell_output("#{bin}/iterm-sidekick render --cwd #{testpath} --sheets-dir #{testpath}")
     assert_match "General Shell", output
   end
