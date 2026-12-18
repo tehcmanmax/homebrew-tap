@@ -1,8 +1,8 @@
 class ItermSidekick < Formula
   desc "Always-visible right split pane for iTerm2 showing context-aware commands and cheatsheets"
   homepage "https://github.com/tehcmanmax/iterm-sidekick"
-  url "https://github.com/tehcmanmax/iterm-sidekick/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "1c8ab9ec3e743ccffe5c5c1db32e26d2ec85ce6d9f7e0abfa69187ce6e9af87e"
+  url "https://github.com/tehcmanmax/iterm-sidekick/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "eb17135241e4270a04e5f294cb5f184631b3aa4d08c7140774b2dfcad902bb55"
   license "MIT"
 
   depends_on :macos
@@ -11,26 +11,26 @@ class ItermSidekick < Formula
 
   def install
     libexec.install "src/iterm_sidekick"
-    (bin/"iterm-sidekick").write <<~EOS
+    (bin/"iterm-sidekick").write <<~SH
       #!/bin/bash
       export PYTHONPATH="#{libexec}${PYTHONPATH:+:$PYTHONPATH}"
       exec "#{Formula["python@3.13"].opt_bin}/python3.13" -m iterm_sidekick.cli "$@"
-    EOS
+    SH
     chmod 0755, bin/"iterm-sidekick"
   end
 
   def caveats
-    <<~EOS
+    <<~MSG
       To complete setup for iTerm2 and ZSH, run:
         iterm-sidekick install
 
-      Then restart iTerm2 (or run Scripts > AutoLaunch > iterm_sidekick.py) and open a new tab.
-      Toggle the right helper pane anytime with Cmd+Opt+H.
-    EOS
+      Restart iTerm2 once. From then on iterm-sidekick launches automatically with the right pane open.
+      Use Cmd+Opt+H to close or reopen the right pane.
+    MSG
   end
 
   test do
-    assert_match "0.1.0", shell_output("#{bin}/iterm-sidekick --version")
+    assert_match "0.1.1", shell_output("#{bin}/iterm-sidekick --version")
     output = shell_output("#{bin}/iterm-sidekick render --cwd #{testpath} --sheets-dir #{testpath}")
     assert_match "General Shell", output
   end
