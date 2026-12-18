@@ -1,8 +1,8 @@
 class ItermSidekick < Formula
   desc "Always-visible right split pane for iTerm2 showing context-aware commands and cheatsheets"
   homepage "https://github.com/tehcmanmax/iterm-sidekick"
-  url "https://github.com/tehcmanmax/iterm-sidekick/archive/refs/tags/v0.1.4.tar.gz"
-  sha256 "180e18303caa36ed276a5feb5623dc53a0d43a9e9e998e201dccd0478510945b"
+  url "https://github.com/tehcmanmax/iterm-sidekick/archive/refs/tags/v0.1.5.tar.gz"
+  sha256 "065e43afa2c701d1d3e595a2486d2a776ba95ee737865603599ebde1a92ec611"
   license "MIT"
 
   depends_on :macos
@@ -30,7 +30,7 @@ class ItermSidekick < Formula
   end
 
   test do
-    assert_match "0.1.4", shell_output("#{bin}/iterm-sidekick --version")
+    assert_match "0.1.5", shell_output("#{bin}/iterm-sidekick --version")
     output = shell_output("#{bin}/iterm-sidekick render --cwd #{testpath} --sheets-dir #{testpath}")
     assert_match "General Shell", output
   end
